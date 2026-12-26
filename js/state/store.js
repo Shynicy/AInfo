@@ -232,7 +232,7 @@ export function setTheme(theme) {
   }
   document.documentElement.setAttribute('data-theme', state.theme);
   const meta = document.getElementById('meta-theme-color');
-  if (meta) meta.setAttribute('content', state.theme === 'light' ? '#F4F6FA' : '#0B0F17');
+  if (meta) meta.setAttribute('content', state.theme === 'light' ? '#EEEDE9' : '#09090B');
   emit({ sidebar: false, main: false, header: true });
 }
 

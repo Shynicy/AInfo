@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ainfo-shell-v5';
+const CACHE_NAME = 'ainfo-shell-v6';
 
 const APP_SHELL = [
   './',

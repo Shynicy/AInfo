@@ -1,24 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <defs>
-    <linearGradient id="bgM" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0B0F17"/>
-      <stop offset="100%" stop-color="#11192B"/>
-    </linearGradient>
-    <linearGradient id="prismM" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0%" stop-color="#4F8BFF"/>
-      <stop offset="52%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#10B981"/>
-    </linearGradient>
-    <linearGradient id="glowM" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#E07A5F"/>
-      <stop offset="50%" stop-color="#4F8BFF"/>
-      <stop offset="100%" stop-color="#10B981"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" fill="url(#bgM)"/>
-  <circle cx="176" cy="176" r="11" fill="#E07A5F"/>
-  <circle cx="336" cy="176" r="11" fill="#4F8BFF"/>
-  <circle cx="256" cy="126" r="10" fill="#10B981"/>
-  <path d="M256 154 L362 362 H310 L286 312 H226 L202 362 H150 Z M256 220 L238 274 H274 Z" fill="url(#prismM)" fill-rule="evenodd"/>
-  <rect x="172" y="388" width="168" height="10" rx="5" fill="url(#glowM)"/>
+  <rect width="512" height="512" fill="#09090B"/>
+  <rect x="196" y="100" width="28" height="10" rx="2" fill="#FF5C00"/>
+  <rect x="242" y="100" width="28" height="10" rx="2" fill="#84CC16"/>
+  <rect x="288" y="100" width="28" height="10" rx="2" fill="#38BDF8"/>
+  <path d="M256 140 L368 368 H314 L290 316 H222 L198 368 H144 Z M256 212 L237 272 H275 Z" fill="#FAFAFA" fill-rule="evenodd"/>
+  <rect x="144" y="392" width="224" height="14" rx="2" fill="#FF5C00"/>
 </svg>

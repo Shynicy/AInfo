@@ -164,17 +164,17 @@ export function renderMatrixView(container, state, result, { onOpenDetail }) {
     let bg;
     let barColor;
     if (ratio >= 0.74) {
-      bg = isLight ? `rgba(16, 185, 129, ${(0.12 + (ratio - 0.74) * 0.45).toFixed(2)})` : `rgba(16, 185, 129, ${(0.16 + (ratio - 0.74) * 0.55).toFixed(2)})`;
-      barColor = '#10B981';
+      bg = isLight ? `rgba(77, 124, 15, ${(0.11 + (ratio - 0.74) * 0.36).toFixed(2)})` : `rgba(132, 204, 22, ${(0.14 + (ratio - 0.74) * 0.45).toFixed(2)})`;
+      barColor = isLight ? '#4D7C0F' : '#84CC16';
     } else if (ratio >= 0.48) {
-      bg = isLight ? `rgba(56, 189, 248, ${(0.09 + (ratio - 0.48) * 0.35).toFixed(2)})` : `rgba(56, 189, 248, ${(0.11 + (ratio - 0.48) * 0.42).toFixed(2)})`;
-      barColor = '#38BDF8';
+      bg = isLight ? `rgba(2, 132, 199, ${(0.08 + (ratio - 0.48) * 0.3).toFixed(2)})` : `rgba(56, 189, 248, ${(0.10 + (ratio - 0.48) * 0.36).toFixed(2)})`;
+      barColor = isLight ? '#0284C7' : '#38BDF8';
     } else if (ratio >= 0.24) {
-      bg = isLight ? `rgba(245, 158, 11, ${(0.09 + (0.48 - ratio) * 0.3).toFixed(2)})` : `rgba(245, 158, 11, ${(0.10 + (0.48 - ratio) * 0.38).toFixed(2)})`;
-      barColor = '#F59E0B';
+      bg = isLight ? `rgba(224, 79, 0, ${(0.09 + (0.48 - ratio) * 0.28).toFixed(2)})` : `rgba(255, 92, 0, ${(0.10 + (0.48 - ratio) * 0.36).toFixed(2)})`;
+      barColor = isLight ? '#E04F00' : '#FF5C00';
     } else {
-      bg = isLight ? `rgba(244, 63, 94, ${(0.10 + (0.24 - ratio) * 0.35).toFixed(2)})` : `rgba(244, 63, 94, ${(0.13 + (0.24 - ratio) * 0.5).toFixed(2)})`;
-      barColor = '#F43F5E';
+      bg = isLight ? `rgba(220, 38, 38, ${(0.09 + (0.24 - ratio) * 0.32).toFixed(2)})` : `rgba(244, 63, 94, ${(0.12 + (0.24 - ratio) * 0.45).toFixed(2)})`;
+      barColor = isLight ? '#DC2626' : '#F43F5E';
     }
 
     let barPct;
