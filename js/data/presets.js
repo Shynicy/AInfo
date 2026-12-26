@@ -1,0 +1,317 @@
+export const REFERENCE_DATE = '2026-12-26';
+
+export const PROVIDERS = [
+  {
+    id: 'anthropic',
+    name: 'Claude · Anthropic',
+    shortName: 'Claude',
+    company: 'Anthropic',
+    accent: '#E07A5F',
+    primary: true,
+  },
+  {
+    id: 'google',
+    name: 'Gemini · Google',
+    shortName: 'Gemini',
+    company: 'Google',
+    accent: '#4F8BFF',
+    primary: true,
+  },
+  {
+    id: 'openai',
+    name: 'GPT · OpenAI',
+    shortName: 'GPT',
+    company: 'OpenAI',
+    accent: '#10B981',
+    primary: true,
+  },
+  {
+    id: 'deepseek',
+    name: 'DeepSeek',
+    shortName: 'DeepSeek',
+    company: 'DeepSeek',
+    accent: '#6366F1',
+    primary: false,
+  },
+  {
+    id: 'xai',
+    name: 'Grok · xAI',
+    shortName: 'Grok',
+    company: 'xAI',
+    accent: '#38BDF8',
+    primary: false,
+  },
+  {
+    id: 'meta',
+    name: 'Meta · Muse/Llama',
+    shortName: 'Meta',
+    company: 'Meta',
+    accent: '#A855F7',
+    primary: false,
+  },
+];
+
+export const PROVIDER_MAP = Object.fromEntries(PROVIDERS.map((p) => [p.id, p]));
+
+export const REASONING_LEVELS = [
+  {
+    id: 'low',
+    label: 'Low',
+    shortLabel: 'Low',
+    description: 'Ragionamento rapido ed essenziale: latenza minima, pochi thinking token e costi ridotti.',
+    color: '#10B981',
+  },
+  {
+    id: 'medium',
+    label: 'Medium',
+    shortLabel: 'Medium',
+    description: 'Equilibrio ideale tra velocità, costo e precisione per la maggior parte delle attività.',
+    color: '#38BDF8',
+  },
+  {
+    id: 'high',
+    label: 'High',
+    shortLabel: 'High',
+    description: 'Pensiero esteso e verifica multi-step per coding complesso, analisi e problemi articolati.',
+    color: '#F59E0B',
+  },
+  {
+    id: 'xhigh',
+    label: 'Extra High',
+    shortLabel: 'xHigh',
+    description: 'Massima profondità di ragionamento per task agentici lunghi, ricerca e architetture complesse.',
+    color: '#F43F5E',
+  },
+];
+
+export const REASONING_LEVEL_MAP = Object.fromEntries(REASONING_LEVELS.map((l) => [l.id, l]));
+export const LEVEL_ORDER = REASONING_LEVELS.map((l) => l.id);
+
+export const TIME_WINDOWS = [
+  { id: '3m', label: '3 mesi', months: 3 },
+  { id: '6m', label: '6 mesi', months: 6 },
+  { id: '12m', label: 'Ultimo anno', months: 12 },
+  { id: 'all', label: 'Tutti', months: null },
+];
+
+export const DIMENSIONS = [
+  {
+    id: 'reasoningDepth',
+    label: 'Profondità Ragionamento',
+    shortLabel: 'Ragionamento',
+    tooltip: 'Capacità logica, matematica, pianificazione multi-step e auto-verifica.',
+    color: '#8B5CF6',
+    group: 'intelligence',
+  },
+  {
+    id: 'coding',
+    label: 'Coding & Agenti',
+    shortLabel: 'Coding',
+    tooltip: 'Qualità nella creazione di app da zero, refactoring multi-file e uso di tool.',
+    color: '#3B82F6',
+    group: 'intelligence',
+  },
+  {
+    id: 'generalQuality',
+    label: 'Qualità Generale',
+    shortLabel: 'Qualità',
+    tooltip: 'Chiarezza, scrittura, sintesi e precisione su attività di conoscenza generale.',
+    color: '#06B6D4',
+    group: 'intelligence',
+  },
+  {
+    id: 'costEfficiency',
+    label: 'Efficienza Costo',
+    shortLabel: 'Costo',
+    tooltip: 'Risparmio reale per task considerando token input, cached e output/thinking.',
+    color: '#10B981',
+    group: 'efficiency',
+  },
+  {
+    id: 'latency',
+    label: 'Latenza (TTFT)',
+    shortLabel: 'Latenza',
+    tooltip: 'Rapidità nel restituire il primo token utile dopo l’invio della richiesta.',
+    color: '#F59E0B',
+    group: 'efficiency',
+  },
+  {
+    id: 'throughput',
+    label: 'Velocità Output',
+    shortLabel: 'tok/s',
+    tooltip: 'Velocità di generazione dei token visibili al secondo.',
+    color: '#EC4899',
+    group: 'efficiency',
+  },
+  {
+    id: 'contextWindow',
+    label: 'Finestra Contesto',
+    shortLabel: 'Contesto',
+    tooltip: 'Ampiezza massima del prompt (documenti, codebase, audio/video) gestibile.',
+    color: '#6366F1',
+    group: 'capacity',
+  },
+];
+
+export const DIMENSION_MAP = Object.fromEntries(DIMENSIONS.map((d) => [d.id, d]));
+
+export const SIMPLE_PRESETS = [
+  {
+    id: 'daily',
+    name: 'Attività quotidiane & risposte veloci',
+    shortName: 'Attività quotidiane',
+    icon: 'bolt',
+    tagline: 'Chat, riassunti rapidi, email e Q&A immediato',
+    description: 'Premia latenza bassa, velocità di scrittura e costo ridotto mantenendo buona qualità.',
+    recommendedLevel: 'low',
+    weights: {
+      reasoningDepth: 5,
+      coding: 5,
+      generalQuality: 20,
+      costEfficiency: 25,
+      latency: 28,
+      throughput: 15,
+      contextWindow: 2,
+    },
+    taskProfile: { inputTokens: 1200, outputTokens: 450, cacheHitRatio: 0.2 },
+  },
+  {
+    id: 'app_building',
+    name: "Creare un'App da zero & Coding complesso",
+    shortName: 'Creare App & Coding',
+    icon: 'code',
+    tagline: 'Architettura, sviluppo full-stack, debug e agenti',
+    description: 'Priorità massima a coding multi-file, ragionamento architetturale e contesto ampio.',
+    recommendedLevel: 'high',
+    weights: {
+      reasoningDepth: 28,
+      coding: 40,
+      generalQuality: 10,
+      costEfficiency: 6,
+      latency: 2,
+      throughput: 4,
+      contextWindow: 10,
+    },
+    taskProfile: { inputTokens: 18000, outputTokens: 3500, cacheHitRatio: 0.6 },
+  },
+  {
+    id: 'deep_reasoning',
+    name: 'Ragionamento profondo, matematica & logica',
+    shortName: 'Ragionamento profondo',
+    icon: 'brain',
+    tagline: 'Problemi difficili, ricerca scientifica e strategie',
+    description: 'Spinge al massimo la profondità logica e la precisione analitica, tollerando tempi più lunghi.',
+    recommendedLevel: 'xhigh',
+    weights: {
+      reasoningDepth: 52,
+      coding: 18,
+      generalQuality: 18,
+      costEfficiency: 5,
+      latency: 1,
+      throughput: 2,
+      contextWindow: 4,
+    },
+    taskProfile: { inputTokens: 4000, outputTokens: 2000, cacheHitRatio: 0.2 },
+  },
+  {
+    id: 'long_docs',
+    name: 'Analisi documenti lunghi & ricerca',
+    shortName: 'Documenti lunghi',
+    icon: 'doc',
+    tagline: 'PDF, contratti, codebase intere e report estesi',
+    description: 'Bilancia finestra di contesto ampia, qualità di sintesi e comprensione su prompt lunghi.',
+    recommendedLevel: 'medium',
+    weights: {
+      reasoningDepth: 28,
+      coding: 5,
+      generalQuality: 34,
+      costEfficiency: 6,
+      latency: 2,
+      throughput: 3,
+      contextWindow: 22,
+    },
+    taskProfile: { inputTokens: 120000, outputTokens: 2500, cacheHitRatio: 0.7 },
+  },
+  {
+    id: 'writing',
+    name: 'Scrittura, copy & contenuti',
+    shortName: 'Scrittura & contenuti',
+    icon: 'pen',
+    tagline: 'Articoli, presentazioni, traduzioni e brainstorming',
+    description: 'Esalta qualità espressiva, coerenza stilistica e fluidità di generazione.',
+    recommendedLevel: 'medium',
+    weights: {
+      reasoningDepth: 14,
+      coding: 2,
+      generalQuality: 62,
+      costEfficiency: 7,
+      latency: 7,
+      throughput: 6,
+      contextWindow: 2,
+    },
+    taskProfile: { inputTokens: 2500, outputTokens: 1500, cacheHitRatio: 0.15 },
+  },
+  {
+    id: 'high_volume',
+    name: 'Automazioni & Agenti ad alto volume (Budget)',
+    shortName: 'Alto volume / Budget',
+    icon: 'layers',
+    tagline: 'Workflow ripetitivi, estrazione dati e API massive',
+    description: 'Massimizza efficienza economica, throughput e tempi di risposta per migliaia di chiamate.',
+    recommendedLevel: 'low',
+    weights: {
+      reasoningDepth: 4,
+      coding: 12,
+      generalQuality: 10,
+      costEfficiency: 42,
+      latency: 16,
+      throughput: 14,
+      contextWindow: 2,
+    },
+    taskProfile: { inputTokens: 3000, outputTokens: 600, cacheHitRatio: 0.5 },
+  },
+  {
+    id: 'multimodal',
+    name: 'Multimodale (Immagini, Audio & Video)',
+    shortName: 'Multimodale',
+    icon: 'eye',
+    tagline: 'Analisi native di video, tracce audio e interfacce',
+    description: 'Seleziona e premia modelli capaci di gestire nativamente immagini, audio e video.',
+    recommendedLevel: 'medium',
+    weights: {
+      reasoningDepth: 18,
+      coding: 10,
+      generalQuality: 28,
+      costEfficiency: 12,
+      latency: 10,
+      throughput: 8,
+      contextWindow: 14,
+    },
+    taskProfile: { inputTokens: 15000, outputTokens: 1200, cacheHitRatio: 0.25 },
+    requiredModalities: ['image', 'audio', 'video'],
+  },
+];
+
+export const SIMPLE_PRESET_MAP = Object.fromEntries(SIMPLE_PRESETS.map((p) => [p.id, p]));
+
+export const DEFAULT_COMPLEX_WEIGHTS = {
+  reasoningDepth: 25,
+  coding: 20,
+  generalQuality: 15,
+  costEfficiency: 15,
+  latency: 10,
+  throughput: 8,
+  contextWindow: 7,
+};
+
+export const DEFAULT_CONSTRAINTS = {
+  maxInputPrice: null,
+  maxOutputPrice: null,
+  maxTtft: null,
+  minTps: null,
+  minContext: null,
+  requireVision: false,
+  requireAudioVideo: false,
+  requireCaching: false,
+  requireOpenWeights: false,
+};

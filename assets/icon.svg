@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0F17"/>
+      <stop offset="55%" stop-color="#11192B"/>
+      <stop offset="100%" stop-color="#0A1220"/>
+    </linearGradient>
+    <linearGradient id="prism" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4F8BFF"/>
+      <stop offset="52%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E07A5F" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#4F8BFF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.9"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="42%" r="46%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0B0F17" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="14" y="14" width="484" height="484" rx="100" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="3"/>
+  <circle cx="256" cy="236" r="190" fill="url(#halo)"/>
+  <!-- Three orbiting provider signals -->
+  <circle cx="152" cy="144" r="14" fill="#E07A5F"/>
+  <circle cx="360" cy="144" r="14" fill="#4F8BFF"/>
+  <circle cx="256" cy="88" r="12" fill="#10B981"/>
+  <!-- Stylized Prism 'A' -->
+  <path d="M256 122 L392 390 H328 L298 326 H214 L184 390 H120 Z M256 206 L232 276 H280 Z" fill="url(#prism)" fill-rule="evenodd"/>
+  <!-- Comparison signal bar -->
+  <rect x="148" y="422" width="216" height="12" rx="6" fill="url(#glow)"/>
+</svg>
