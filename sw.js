@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ainfo-shell-v4';
+const CACHE_NAME = 'ainfo-shell-v5';
 
 const APP_SHELL = [
   './',
@@ -12,6 +12,7 @@ const APP_SHELL = [
   './assets/apple-touch-icon.png',
   './js/app.js',
   './js/utils/format.js',
+  './js/utils/qrcode.js',
   './js/data/presets.js',
   './js/data/models.js',
   './js/engine/scoring.js',
@@ -23,6 +24,7 @@ const APP_SHELL = [
   './js/components/scatterView.js',
   './js/components/compareView.js',
   './js/components/detailModal.js',
+  './js/components/shareModal.js',
 ];
 
 self.addEventListener('install', (event) => {

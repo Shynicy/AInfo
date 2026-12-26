@@ -3,6 +3,7 @@ import { openDetailModal } from './components/detailModal.js';
 import { renderMatrixView } from './components/matrixView.js';
 import { renderRankingView } from './components/rankingView.js';
 import { renderScatterView } from './components/scatterView.js';
+import { openShareModal } from './components/shareModal.js';
 import { renderSidebar } from './components/sidebar.js';
 import { rankModels } from './engine/scoring.js';
 import { syncFromOpenRouter } from './engine/sync.js';
@@ -18,12 +19,23 @@ import {
 const sidebarEl = document.getElementById('sidebar');
 const mainEl = document.getElementById('main-content');
 const detailRoot = document.getElementById('detail-modal-root');
+const shareRoot = document.getElementById('share-modal-root');
 const toastRoot = document.getElementById('toast-root');
 const backdropEl = document.getElementById('sidebar-backdrop');
 const toggleSidebarBtn = document.getElementById('btn-toggle-sidebar');
+const shareBtn = document.getElementById('btn-share-app');
 const syncBtn = document.getElementById('btn-sync-live');
 const themeBtn = document.getElementById('btn-theme-toggle');
 const compareBadge = document.getElementById('compare-count-badge');
+
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+});
 
 function showToast(message, type = 'info') {
   if (!toastRoot) return;
@@ -127,6 +139,14 @@ themeBtn?.addEventListener('click', () => {
   renderMain(getState()); // refresh heatmap colors for light/dark
 });
 
+shareBtn?.addEventListener('click', () => {
+  openShareModal(shareRoot, {
+    deferredInstallPrompt,
+    onInstallConsumed: () => { deferredInstallPrompt = null; },
+    onToast: showToast,
+  });
+});
+
 syncBtn?.addEventListener('click', async () => {
   const st = getState();
   if (st.isSyncing) return;
@@ -148,6 +168,10 @@ syncBtn?.addEventListener('click', async () => {
 // Keyboard shortcuts
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
+    if (shareRoot.innerHTML) {
+      shareRoot.innerHTML = '';
+      return;
+    }
     if (detailRoot.innerHTML) {
       detailRoot.innerHTML = '';
       return;
